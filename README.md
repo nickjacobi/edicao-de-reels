@@ -7,6 +7,10 @@
 </p>
 
 <p align="center">
+  Criada por <a href="https://www.instagram.com/nicolasjacobi_/"><b>@nicolasjacobi_</b></a> no Instagram
+</p>
+
+<p align="center">
   <a href="#o-que-ela-faz">O que ela faz</a> ·
   <a href="#instalação">Instalação</a> ·
   <a href="#como-usar">Como usar</a> ·
@@ -235,3 +239,13 @@ Quer entender o estilo a fundo? Comece por [criatividade](references/criatividad
 ## Programas usados
 
 [Remotion](https://remotion.dev) · [ffmpeg](https://ffmpeg.org) · [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [RIFE](https://github.com/nihui/rife-ncnn-vulkan) · [rembg](https://github.com/danielgatis/rembg)
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, modificar e compartilhar, inclusive em trabalhos pagos, desde que mantenha o aviso de autoria do arquivo de licença. Os programas usados pela skill têm as próprias licenças.
+
+---
+
+<p align="center">
+  Editou um vídeo com a skill? Me marca no Instagram: <a href="https://www.instagram.com/nicolasjacobi_/"><b>@nicolasjacobi_</b></a>
+</p>
