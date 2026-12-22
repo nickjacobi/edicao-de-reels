@@ -22,7 +22,7 @@ A skill não traz nenhuma cor nem fonte. Ela pergunta quais são as suas e não 
 
 ## O que ela faz
 
-| | |
+| Recurso | Como fica no seu vídeo |
 |---|---|
 | **Corta as pausas** | Tira só o meio do silêncio, sem comer palavra e sem mudar a velocidade no meio da fala |
 | **Deixa fluido** | Cria os quadros que faltam para o vídeo ter 60 quadros por segundo de verdade |
@@ -36,7 +36,7 @@ Funciona para Reels, TikTok e Shorts. O vídeo sai em 1080 x 1920, a 60 quadros 
 
 ## O que você precisa
 
-| | |
+| Item | Detalhe |
 |---|---|
 | **Claude Code** | Instalado no computador. No celular e no site não funciona, porque a edição roda na sua máquina |
 | **Sistema** | Testada no Windows. Foi escrita para funcionar também no Mac e no Linux, mas ainda não foi testada neles |
@@ -107,8 +107,9 @@ Edita o vídeo meu-video.mp4 com a skill edicao-de-reels
 
 Ele mexe só naquele ponto e anota as suas preferências para o próximo vídeo.
 
-> [!IMPORTANT]
-> Assista ao vídeo inteiro, com som, antes de postar. O Claude confere por medição e por quadros parados. Ele não ouve nem assiste.
+> **Antes de postar**
+>
+> Assista ao vídeo inteiro, com som. O Claude confere por medição e por quadros parados. Ele não ouve nem assiste.
 
 ## Como funciona
 
@@ -153,7 +154,7 @@ Ela também não põe na tela exemplo, frase ou número que você não falou.
 
 Tudo isto é só ponto de partida. Basta pedir.
 
-| | Padrão |
+| Item | Padrão |
 |---|---|
 | Velocidade da fala | 1,1x, igual do começo ao fim |
 | Respiro entre as frases | cerca de 0,1 segundo |
