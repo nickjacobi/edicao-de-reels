@@ -1,0 +1,18 @@
+{
+  "cores": {
+    "destaque": null,
+    "sobreDestaque": null,
+    "fundo": null,
+    "superficie": null,
+    "texto": null,
+    "textoFraco": null,
+    "legenda": null
+  },
+  "fontes": {
+    "legenda": {"familia": null, "peso": null, "espacamento": "0em", "arquivos": []},
+    "impacto": {"familia": null, "peso": null, "espacamento": "0em", "arquivos": []}
+  },
+  "forma": {"raio": null, "superficie": null},
+  "perfil": {"nome": null, "arroba": null, "foto": null},
+  "evitar": []
+}
