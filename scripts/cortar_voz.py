@@ -2,6 +2,7 @@
 
     python ferramentas/cortar_voz.py            mostra os cortes e desenha o espectro de cada um (trabalho/espectros.png)
     python ferramentas/cortar_voz.py --grava    grava a voz cortada e os tempos novos das palavras
+    --justo            corte mais seco entre as frases (respiro de uns 0,07 s); olhe o espectro com mais cuidado
     --respiro 0.10     quanto de respiro fica entre as frases, em segundos
     --pular 12.4,30.1  não corta as pausas que contêm esses instantes (tempo da voz inteira)
 
@@ -93,8 +94,9 @@ def desenha(a, pausas, arq):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--grava", action="store_true"); ap.add_argument("--respiro", type=float, default=0.10); ap.add_argument("--pular", default="")
+    ap = argparse.ArgumentParser(); ap.add_argument("--grava", action="store_true"); ap.add_argument("--respiro", type=float, default=0.10); ap.add_argument("--pular", default=""); ap.add_argument("--justo", action="store_true", help="corte mais seco: quase sem respiro, para um ritmo mais rápido")
     o = ap.parse_args()
+    if o.justo: CAUDA, ANTES = 0.045, 0.022; o.respiro = min(o.respiro, 0.067)
     a = le_wav("trabalho/voz_inteira.wav"); W = json.load(open("trabalho/palavras_inteiras.json", encoding="utf-8"))
     pular = [float(v) for v in o.pular.split(",") if v]
     cauda = max(CAUDA, o.respiro - ANTES)

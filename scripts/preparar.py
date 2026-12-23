@@ -1,6 +1,6 @@
 """Cria a pasta do projeto a partir do vídeo bruto e confere o que está instalado.
 
-    python preparar.py "caminho/do/video.mp4" "caminho/da/pasta-do-projeto" [--velocidade 1.1]
+    python preparar.py "caminho/do/video.mp4" "caminho/da/pasta-do-projeto" [--velocidade 1.1] [--identidade "Identidade/identidade.json"]
 
 O vídeo original nunca é alterado. Rode de dentro de qualquer pasta; os outros comandos rodam de dentro da pasta do projeto.
 """
@@ -33,7 +33,7 @@ def sonda(video):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("video"); ap.add_argument("pasta"); ap.add_argument("--velocidade", type=float, default=1.1)
+    ap = argparse.ArgumentParser(); ap.add_argument("video"); ap.add_argument("pasta"); ap.add_argument("--velocidade", type=float, default=1.1); ap.add_argument("--identidade", default="")
     o = ap.parse_args(); faltam = []
     for prog, onde in (("ffmpeg", "https://ffmpeg.org/download.html"), ("ffprobe", "vem junto com o ffmpeg"), ("node", "https://nodejs.org (versão LTS)")):
         if not shutil.which(prog): faltam.append(f"{prog}: {onde}")
@@ -42,13 +42,24 @@ if __name__ == "__main__":
     if not tem("rembg"): print("opcional, só para texto ou objeto atrás da pessoa: pip install \"rembg[cpu]\"")
     if faltam: sys.exit("Falta instalar:\n  " + "\n  ".join(faltam))
     if not os.path.exists(o.video): sys.exit(f"não achei o vídeo: {o.video}")
+    if o.identidade and not os.path.exists(o.identidade): sys.exit(f"não achei a identidade: {o.identidade}")
     if os.path.exists(os.path.join(o.pasta, "projeto.json")): sys.exit("essa pasta já tem um projeto; escolha outra para não apagar nada")
     info = sonda(o.video)
     shutil.copytree(os.path.join(AQUI, "..", "assets", "modelo"), o.pasta, dirs_exist_ok=True)
     os.makedirs(os.path.join(o.pasta, "ferramentas"), exist_ok=True); os.makedirs(os.path.join(o.pasta, "trabalho"), exist_ok=True)
     for f in os.listdir(AQUI):
-        if f.endswith((".py", ".mjs", ".ts")) and f != "preparar.py": shutil.copy(os.path.join(AQUI, f), os.path.join(o.pasta, "ferramentas", f))
+        if f.endswith((".py", ".mjs", ".ts")) and f not in ("preparar.py", "folha_identidade.py"): shutil.copy(os.path.join(AQUI, f), os.path.join(o.pasta, "ferramentas", f))
     for sub in ("sons/efeitos", "public/fontes", "public/imagens"): os.makedirs(os.path.join(o.pasta, sub), exist_ok=True)
+    if o.identidade:                                                         # a identidade pronta entra com as fontes e a foto
+        I = json.load(open(o.identidade, encoding="utf-8")); base = os.path.dirname(os.path.abspath(o.identidade)); I.pop("nome", None)
+
+        def leva(arq, sub):
+            shutil.copy(os.path.join(base, arq), os.path.join(o.pasta, "public", sub, os.path.basename(arq)))
+            return f"{sub}/{os.path.basename(arq)}"
+        for k in I["fontes"].values():
+            for f in k["arquivos"]: f["arquivo"] = leva(f["arquivo"], "fontes")
+        if (I.get("perfil") or {}).get("foto"): I["perfil"]["foto"] = leva(I["perfil"]["foto"], "imagens")
+        json.dump(I, open(os.path.join(o.pasta, "identidade.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     # a voz inteira já sai na velocidade final; atempo não deixa a voz metálica
     voz = os.path.join(o.pasta, "trabalho", "voz_inteira.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", o.video, "-vn", "-ac", "1", "-ar", "48000", "-af", f"atempo={o.velocidade}", "-c:a", "pcm_s16le", voz], check=True)
@@ -57,4 +68,4 @@ if __name__ == "__main__":
     if info["altura"] <= info["largura"]: print("AVISO: o vídeo não é vertical. Combine o enquadramento com a pessoa antes de seguir.")
     if info["hdr"]: print("Vídeo HDR (comum em iPhone): as ferramentas convertem para as cores normais do Instagram.")
     if info["duracao"] > 180: print("AVISO: vídeo longo. Edite em partes: a conversão pede uns 12 GB livres por minuto de vídeo.")
-    print(f"projeto criado em {os.path.abspath(o.pasta)}\nagora: npm install (dentro da pasta), preencher identidade.json e rodar ferramentas/transcrever.py")
+    print(f"projeto criado em {os.path.abspath(o.pasta)}\nagora: npm install (dentro da pasta), {'conferir' if o.identidade else 'preencher'} identidade.json e rodar ferramentas/transcrever.py")

@@ -28,6 +28,8 @@ A skill não traz nenhuma cor nem fonte. Ela pergunta quais são as suas e não 
 
 | Recurso | Como fica no seu vídeo |
 |---|---|
+| **Cria a sua identidade** | A partir de um print do seu perfil, monta três opções de cores e fontes em imagem para você escolher |
+| **Mostra o storyboard** | Uma página com a sua fala frase por frase e um quadro do que vai aparecer. A edição só começa depois do seu ok |
 | **Corta as pausas** | Tira só o meio do silêncio, sem comer palavra e sem mudar a velocidade no meio da fala |
 | **Deixa fluido** | Cria os quadros que faltam para o vídeo ter 60 quadros por segundo de verdade |
 | **Anima as ideias** | Transforma o que você diz em imagem, em vez de repetir a palavra na tela |
@@ -99,7 +101,7 @@ Para atualizar depois, peça ao Claude: "atualiza a skill edicao-de-reels".
 Edita o vídeo meu-video.mp4 com a skill edicao-de-reels
 ```
 
-**4. Leia o plano.** Antes de editar, o Claude mostra frase por frase o que vai aparecer na tela. É a melhor hora de mudar alguma coisa.
+**4. Leia o plano.** Antes de editar, o Claude mostra frase por frase o que vai aparecer na tela. Se quiser ver desenhado, peça o storyboard. É a melhor hora de mudar alguma coisa.
 
 **5. Peça os ajustes.** Diga o instante e o que mudar:
 
@@ -161,7 +163,7 @@ Tudo isto é só ponto de partida. Basta pedir.
 | Item | Padrão |
 |---|---|
 | Velocidade da fala | 1,1x, igual do começo ao fim |
-| Respiro entre as frases | cerca de 0,1 segundo |
+| Respiro entre as frases | cerca de 0,1 segundo, ou ainda menos se você pedir cortes mais secos |
 | Legenda | até 3 palavras por vez, logo abaixo do queixo |
 | Efeitos sonoros | no máximo um a cada 2 ou 3 segundos |
 | Música | 25 dB abaixo da voz |
@@ -229,8 +231,8 @@ Copie a mensagem e mande para o Claude na mesma conversa. Os problemas mais comu
 ```text
 edicao-de-reels/
 ├── SKILL.md         as instruções principais que o Claude segue
-├── references/      os guias de criatividade, movimento, som, voz e filmagem
-├── scripts/         as ferramentas de corte, transcrição, recorte, som e conferência
+├── references/      os guias de criatividade, movimento, som, voz, filmagem e da pasta do editor
+├── scripts/         as ferramentas de identidade, storyboard, corte, transcrição, recorte, som e conferência
 └── assets/modelo/   o projeto em branco que vira o seu vídeo
 ```
 

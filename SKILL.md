@@ -1,6 +1,6 @@
 ---
 name: edicao-de-reels
-description: Edita vídeos verticais de pessoa falando para a câmera (Reels, TikTok, Shorts) com motion design fluido e criativo, do vídeo bruto ao arquivo pronto para postar. Corta as pausas sem comer palavra, leva a filmagem para 60 quadros por segundo reais, cria animações que representam o que é dito, põe legenda sincronizada, texto de impacto atrás da pessoa, efeitos sonoros com sentido e música, sempre com a identidade visual de quem está usando. Use sempre que a pessoa pedir para editar um vídeo dela, "edita esse vídeo", "faz a edição do meu Reel", "corta os silêncios", "coloca legenda e animação", "deixa mais dinâmico", "faz um motion", mandar um vídeo bruto falando para a câmera, ou pedir correções em um vídeo editado com esta skill.
+description: Edita vídeos verticais de pessoa falando para a câmera (Reels, TikTok, Shorts) com motion design fluido e criativo, do vídeo bruto ao arquivo pronto para postar. Corta as pausas sem comer palavra, leva a filmagem para 60 quadros por segundo reais, cria animações que representam o que é dito, põe legenda sincronizada, texto de impacto atrás da pessoa, efeitos sonoros com sentido e música, sempre com a identidade visual de quem está usando. Use sempre que a pessoa pedir para editar um vídeo dela, "edita esse vídeo", "faz a edição do meu Reel", "corta os silêncios", "coloca legenda e animação", "deixa mais dinâmico", "faz um motion", mandar um vídeo bruto falando para a câmera, pedir para montar um editor de vídeos numa pasta, criar a identidade visual das edições a partir de um print do perfil, fazer um storyboard, ou pedir correções em um vídeo editado com esta skill.
 ---
 
 # Edição de Reels
@@ -37,6 +37,10 @@ Os campos de `identidade.json`:
 Se faltar uma cor que dá para deduzir (o tom dos cartões a partir do fundo, por exemplo), escolha e avise. Se faltar a de destaque ou uma fonte, pergunte.
 
 Se ela não souber responder, peça o site, o logo ou um print do perfil. Tire as cores e o estilo das fontes dali, mostre a proposta e espere o ok. Para comparar fontes, renderize a mesma frase do vídeo com três ou quatro opções lado a lado: é mais fácil escolher vendo.
+
+### Pasta fixa de edição
+
+Se a pessoa pediu para transformar uma pasta em editor de vídeos, mandou o print do perfil para criar a identidade, ou pediu o storyboard, siga [references/editor-de-videos.md](references/editor-de-videos.md). Ele traz as pastas, a instalação com permissão, as três opções de identidade em imagem e o storyboard com um quadro por frase. Se já existe `Identidade/identidade.json`, use e não pergunte de novo.
 
 ## 2. Princípios
 
@@ -92,7 +96,7 @@ Depois releia a tabela de uma vez só e procure:
 
 **Se o vídeo bruto termina no meio de uma frase ou tem fala repetida, avise e pergunte.** Tirar palavra da pessoa é decisão dela.
 
-Mostre o plano e espere o ok, a não ser que a pessoa tenha pedido para fazer direto.
+Mostre o plano e espere o ok, a não ser que a pessoa tenha pedido para fazer direto. Se ela pediu storyboard, o plano vira uma página com um quadro por frase: escreva `storyboard.json` e rode `python ferramentas/storyboard.py` ([formato](references/editor-de-videos.md#3-editar-com-storyboard)).
 
 ## 5. Pontos de partida
 
@@ -101,7 +105,7 @@ São os valores que funcionaram bem. A preferência da pessoa vale mais.
 | Item | Valor |
 |---|---|
 | Velocidade da fala | 1,1x, igual do começo ao fim (`--velocidade` no passo 1) |
-| Respiro entre frases | cerca de 0,1 s |
+| Respiro entre frases | cerca de 0,1 s; para um ritmo mais seco, `cortar_voz.py --justo` (uns 0,07 s) com `filmagem.py --seco` |
 | Começo e fim | na primeira palavra e logo depois da última |
 | Saída | 1080 x 1920, 60 quadros por segundo |
 | Legenda | até 3 palavras, logo abaixo do queixo |

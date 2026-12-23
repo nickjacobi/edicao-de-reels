@@ -1,6 +1,6 @@
 """Prepara a filmagem: 60 quadros por segundo de verdade, sempre a 1x junto com a voz, com a cor do original.
 
-    python ferramentas/filmagem.py [--rife "caminho/do/rife-ncnn-vulkan"]
+    python ferramentas/filmagem.py [--rife "caminho/do/rife-ncnn-vulkan"] [--seco]
 
 Entrada: projeto.json e trabalho/cortes.json. Saída: trabalho/quadros/00000.jpg ...
 Em cada pausa cortada, a imagem emenda só dentro do respiro, nunca com a pessoa falando.
@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
 L, A, FPS = 1080, 1920, 60
-ap = argparse.ArgumentParser(); ap.add_argument("--rife", default=os.environ.get("RIFE", "")); o = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--rife", default=os.environ.get("RIFE", "")); ap.add_argument("--seco", action="store_true", help="corte seco: a imagem salta no corte, sem quadros criados no meio"); o = ap.parse_args()
 P, C = json.load(open("projeto.json", encoding="utf-8")), json.load(open("trabalho/cortes.json"))
 rife = os.path.abspath(o.rife) if o.rife else shutil.which("rife-ncnn-vulkan")
 if rife and os.path.isdir(rife): rife = next(iter(glob.glob(os.path.join(rife, "rife-ncnn-vulkan*"))), None)
@@ -59,7 +59,7 @@ NQ, ini = C["quadros"], round(C["mapa"][0][1] * FPS)
 k = [float(n + ini) for n in range(NQ)]; mistura = {}
 for c, corte, y, q in C["emendas"]:
     for n in range(math.ceil(corte * FPS - 1e-6), NQ): k[n] += q
-if rife:
+if rife and not o.seco:
     for c, corte, y, q in C["emendas"]:
         a, b = math.ceil(c * FPS), math.floor(y * FPS)
         for n in range(a + 1, b): mistura[n] = (int(k[a]), int(k[b]), (n - a) / (b - a))
